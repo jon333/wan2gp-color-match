@@ -1,7 +1,7 @@
 {
   "name": "Color Match",
   "author": "jon333",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Correct a global color cast or hue rotation in an edited image using the first loaded reference.",
   "type": ["extension"]
 }

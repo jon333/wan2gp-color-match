@@ -199,15 +199,26 @@
     }
     function attach() {
         const host=document.querySelector(previewSelector);
-        if (!host?.querySelector(detailed) || host.querySelector('.'+buttonClass)) return;
+        const existing=host?.querySelector('.'+buttonClass);
+        if (!host?.querySelector(detailed) || !reference()) {
+            existing?.remove();
+            return;
+        }
+        if (existing) return;
         const button=document.createElement('button');
         button.type='button'; button.className=buttonClass; button.textContent='Color Match';
         button.style.cssText='position:absolute;bottom:3.5em;right:8px;z-index:15;background:#25383e;color:white;border-radius:5px;padding:4px 8px';
         button.onclick=e=>{e.stopPropagation();openMatch(host);};
         host.append(button);
     }
-    new MutationObserver(records=>{
-        if (records.some(r=>r.target.closest?.('#gallery') || [...r.addedNodes].some(n=>n.matches?.('#gallery') || n.querySelector?.('#gallery')))) attach();
-    }).observe(document.body,{subtree:true,childList:true});
+    let pending=false;
+    new MutationObserver(()=>{
+        if (pending) return;
+        pending=true;
+        requestAnimationFrame(()=>{
+            pending=false;
+            attach();
+        });
+    }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','src']});
     attach();
 })();
