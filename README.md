@@ -11,7 +11,7 @@ Color Match corrects unwanted hue shifts and color casts in an edited image. It 
 | <img src="https://github.com/user-attachments/assets/c4d2a9c3-7bfb-499b-9454-9ebda63bc86c" alt="Original reference image" width="320"> | <img src="https://github.com/user-attachments/assets/06aac181-0cb5-4ff1-b78e-667b6fa75781" alt="Edited image before color correction" width="320"> |
 
 ### 3. Color Match preview
-<img width="699" height="820" alt="Match" src="https://github.com/user-attachments/assets/2242a5c8-ea9e-40f4-808e-abdd9873682a" />
+<img width="450" alt="Color Match preview showing the corrected colors" src="https://github.com/user-attachments/assets/2242a5c8-ea9e-40f4-808e-abdd9873682a" />
 
 ## How to use
 
